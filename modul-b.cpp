@@ -11,7 +11,7 @@ protected:
     string nim, nama;
     double tugas, kuis, uts, uas, kehadiran;
     double nilaiAkhir;
-    char nilaiHuruf;
+    string nilaiHuruf;
     bool lulus;
 
 public:
@@ -19,32 +19,32 @@ public:
                   double u, double a, double h)
         : nim(n), nama(nm), tugas(t), kuis(k),
           uts(u), uas(a), kehadiran(h),
-          nilaiAkhir(0), nilaiHuruf('E'), lulus(false) {}
+          nilaiAkhir(0), nilaiHuruf("E"), lulus(false) {}
 
     virtual ~PesertaKuliah() {}
 
     string getNIM() const { return nim; }
     string getNama() const { return nama; }
     double getNilaiAkhir() const { return nilaiAkhir; }
-    char getNilaiHuruf() const { return nilaiHuruf; }
+    string getNilaiHuruf() const { return nilaiHuruf; }
     bool getLulus() const { return lulus; }
 
     virtual bool memenuhiKehadiran() const = 0;
     virtual string getJenis() const = 0;
 
     void hitungNilai() {
-        // Bobot contoh: tugas 20%, kuis 20%,
-        // UTS 30%, UAS 30%
-        nilaiAkhir = tugas * 0.20 + kuis * 0.20
-                   + uts * 0.30 + uas * 0.30;
+        nilaiAkhir = tugas * 0.20 + kuis * 0.15
+                   + uts * 0.30 + uas * 0.35;
 
-        if (nilaiAkhir >= 85) nilaiHuruf = 'A';
-        else if (nilaiAkhir >= 75) nilaiHuruf = 'B';
-        else if (nilaiAkhir >= 65) nilaiHuruf = 'C';
-        else if (nilaiAkhir >= 50) nilaiHuruf = 'D';
-        else nilaiHuruf = 'E';
+        if (nilaiAkhir >= 85) nilaiHuruf = "A";
+        else if (nilaiAkhir >= 80) nilaiHuruf = "B+";
+        else if (nilaiAkhir >= 75) nilaiHuruf = "B";
+        else if (nilaiAkhir >= 70) nilaiHuruf = "C+";
+        else if (nilaiAkhir >= 60) nilaiHuruf = "C";
+        else if (nilaiAkhir >= 50) nilaiHuruf = "D";
+        else nilaiHuruf = "E";
 
-        lulus = nilaiAkhir >= 60 && memenuhiKehadiran();
+        lulus = nilaiAkhir >= 60 && uas >= 50 && memenuhiKehadiran();
     }
 
     void ubahNilai(double t, double k, double u, double a) {
@@ -83,14 +83,17 @@ public:
 
 // Child Class
 class MahasiswaDispensasi : public PesertaKuliah {
+private:
+    double batasKehadiran;
+
 public:
-    using PesertaKuliah::PesertaKuliah;
+    MahasiswaDispensasi(string n, string nm, double t, double k,
+                        double u, double a, double h, double batas)
+        : PesertaKuliah(n, nm, t, k, u, a, h),
+          batasKehadiran(batas) {}
 
     bool memenuhiKehadiran() const override {
-        // Kehadiran khusus mengikuti ketentuan dosen.
-        // Pada contoh ini, syarat kehadiran reguler
-        // tidak diterapkan untuk mahasiswa dispensasi.
-        return true;
+        return kehadiran >= batasKehadiran;
     }
 
     string getJenis() const override {
@@ -140,7 +143,7 @@ public:
     void tambahMahasiswa() {
         string nim, nama;
         char jenis;
-        double t, k, u, a, h;
+        double t, k, u, a, h, batasKehadiran = 75;
 
         cout << "NIM: ";
         if (!(cin >> nim))
@@ -166,6 +169,11 @@ public:
             return;
         }
 
+        if ((jenis == 'D' || jenis == 'd') &&
+            !inputNilai("Batas kehadiran dispensasi (0-100): ",
+                        batasKehadiran))
+            return;
+
         if (!inputNilai("Nilai tugas: ", t) ||
             !inputNilai("Nilai kuis: ", k) ||
             !inputNilai("Nilai UTS: ", u) ||
@@ -178,7 +186,8 @@ public:
         if (jenis == 'R' || jenis == 'r')
             m = new MahasiswaReguler(nim, nama, t, k, u, a, h);
         else
-            m = new MahasiswaDispensasi(nim, nama, t, k, u, a, h);
+            m = new MahasiswaDispensasi(nim, nama, t, k, u, a, h,
+                                        batasKehadiran);
 
         m->hitungNilai();
         mahasiswa.push_back(m);
@@ -250,7 +259,7 @@ public:
 
         double total = 0;
         double tertinggi = -1, terendah = 101;
-        int kategori[5] = {0, 0, 0, 0, 0};
+        int kategori[7] = {0, 0, 0, 0, 0, 0, 0};
         int lulus = 0;
 
         for (auto m : mahasiswa) {
@@ -260,12 +269,14 @@ public:
             if (n > tertinggi) tertinggi = n;
             if (n < terendah) terendah = n;
 
-            char huruf = m->getNilaiHuruf();
-            if (huruf == 'A') kategori[0]++;
-            else if (huruf == 'B') kategori[1]++;
-            else if (huruf == 'C') kategori[2]++;
-            else if (huruf == 'D') kategori[3]++;
-            else kategori[4]++;
+            string huruf = m->getNilaiHuruf();
+            if (huruf == "A") kategori[0]++;
+            else if (huruf == "B+") kategori[1]++;
+            else if (huruf == "B") kategori[2]++;
+            else if (huruf == "C+") kategori[3]++;
+            else if (huruf == "C") kategori[4]++;
+            else if (huruf == "D") kategori[5]++;
+            else kategori[6]++;
 
             if (m->getLulus()) lulus++;
         }
@@ -279,10 +290,12 @@ public:
         cout << "Nilai tertinggi  : " << tertinggi << '\n';
         cout << "Nilai terendah   : " << terendah << '\n';
         cout << "Kategori A       : " << kategori[0] << '\n';
-        cout << "Kategori B       : " << kategori[1] << '\n';
-        cout << "Kategori C       : " << kategori[2] << '\n';
-        cout << "Kategori D       : " << kategori[3] << '\n';
-        cout << "Kategori E       : " << kategori[4] << '\n';
+        cout << "Kategori B+      : " << kategori[1] << '\n';
+        cout << "Kategori B       : " << kategori[2] << '\n';
+        cout << "Kategori C+      : " << kategori[3] << '\n';
+        cout << "Kategori C       : " << kategori[4] << '\n';
+        cout << "Kategori D       : " << kategori[5] << '\n';
+        cout << "Kategori E       : " << kategori[6] << '\n';
     }
 
     void menu() {

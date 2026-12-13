@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyek UAS SSI1144 - Sistem Pengolahan Nilai Mata Kuliah v2.0</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        section[id] { scroll-margin-top: 80px; }
+        .section-no { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-graduation-cap text-primary"></i> SSI1144 Proyek UTS &amp; UAS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analisis-masalah.html"><i class="fa-solid fa-brain"></i> Analisis Masalah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="modul-a.html"><i class="fa-solid fa-microchip"></i> Modul A</a></li>
+                    <li class="nav-item"><a class="nav-link" href="modul-b.html"><i class="fa-solid fa-chart-pie"></i> Modul B</a></li>
+                    <li class="nav-item"><a class="nav-link" href="program-terintegrasi.html"><i class="fa-solid fa-network-wired"></i> Program Integrasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="refleksi.html"><i class="fa-solid fa-clipboard-check"></i> Refleksi &amp; AI</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="uas.html"><i class="fa-solid fa-code"></i> UAS v2.0</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="py-5 text-white" style="background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);">
+        <div class="container text-center">
+            <span class="badge bg-success px-3 py-2 mb-3 text-uppercase font-monospace">Ujian Akhir Semester &bull; v2.0-UAS</span>
+            <h1 class="display-5 fw-bold">FROM PROCEDURAL PROGRAM TO OBJECT-ORIENTED APPLICATION</h1>
+            <h4 class="text-warning fw-semibold mt-3">Studi Kasus 03: Sistem Pengolahan Nilai Mata Kuliah Versi 2.0</h4>
+            <p class="text-white-50 mb-0">Program Studi Sistem Informasi &bull; Fakultas Teknologi dan Desain &bull; Universitas Ma Chung</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <!-- Identitas -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted text-uppercase fw-bold">Identitas Proyek</h6>
+                        <table class="table table-sm table-borderless mb-0">
+                            <tr><td class="fw-bold" style="width:150px;">Kelompok</td><td>: 3 (Studi Kasus 03)</td></tr>
+                            <tr><td class="fw-bold">Bahasa</td><td>: C++ (console / terminal)</td></tr>
+                            <tr><td class="fw-bold">Versi</td><td>: v2.0-UAS (lanjutan v1.0-UTS)</td></tr>
+                            <tr><td class="fw-bold">Source code</td><td>: <a href="sistem_nilai_uas.cpp" target="_blank">sistem_nilai_uas.cpp</a></td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted text-uppercase fw-bold">Anggota</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0"><strong>Alexsandra Diva Sumendap</strong> <span class="badge bg-secondary">322610001</span><div class="small text-muted">Parent/child class, perhitungan, percabangan, validasi, pengujian class</div></li>
+                            <li class="list-group-item px-0"><strong>Hita Galuh Tianruci</strong> <span class="badge bg-secondary">322610005</span><div class="small text-muted">Class pengelola, array of objects, menu, pencarian, ubah, rekap, pengujian integrasi</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi bagian -->
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a class="btn btn-sm btn-outline-dark" href="#s1">1. Perbandingan</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s2">2. Analisis Kebutuhan</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s3">3. Class Diagram</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s4">4. Array</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s5">5. OOP</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s6">6. Fitur Aplikasi</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s7">7. Pengujian</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s8">8. Kontribusi</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s9">9. Penggunaan AI</a>
+            <a class="btn btn-sm btn-outline-dark" href="#s10">10. Release</a>
+        </div>
+
+        <!-- 1. Perbandingan UTS dan UAS -->
+        <section id="s1" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">1</span>Perbandingan UTS dan UAS</h5></div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light"><tr><th>Aspek</th><th>UTS (v1.0)</th><th>UAS (v2.0)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Paradigma</td><td>Prosedural (Modul A satu <code>main()</code>)</td><td>Berbasis class dan object</td></tr>
+                            <tr><td>Penyimpanan data</td><td>Variabel tunggal, data hilang setelah diproses</td><td>Array of objects (<code>daftarData[50]</code>)</td></tr>
+                            <tr><td>Alur program</td><td>Linier, input berulang y/t</td><td>Aplikasi berbasis menu 1&ndash;9</td></tr>
+                            <tr><td>Pencarian</td><td>Belum ada (Modul A)</td><td>Pencarian linear berdasarkan NIM</td></tr>
+                            <tr><td>Perubahan nilai</td><td>Belum ada</td><td>Ubah data + hitung ulang otomatis</td></tr>
+                            <tr><td>Rekapitulasi</td><td>Variabel penghitung</td><td>Rekap dari array: lulus/tidak, rata-rata, tertinggi/terendah, 7 kategori</td></tr>
+                            <tr><td>Jenis mahasiswa</td><td>Satu aturan kehadiran</td><td>Reguler (75%) dan Dispensasi (batas dari dosen)</td></tr>
+                            <tr><td>Rumus nilai</td><td colspan="2" class="text-center">Dipertahankan: Tugas 20% + Kuis 15% + UTS 30% + UAS 35%; lulus bila NA &ge; 60, UAS &ge; 50, hadir &ge; batas</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h6 class="fw-bold mt-4">Evaluasi Kekurangan Program UTS</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light"><tr><th>Bagian UTS</th><th>Kekurangan</th><th>Dampak</th><th>Perbaikan UAS</th></tr></thead>
+                        <tbody>
+                            <tr><td>Modul A</td><td>Memproses satu mahasiswa lalu data hilang</td><td>Tidak bisa dicari atau direkap</td><td>Array of objects</td></tr>
+                            <tr><td>Draf awal</td><td>Nilai tidak dihitung otomatis setelah tambah</td><td>Data tampil 0.00 / Tidak Lulus</td><td>Hitung otomatis di <code>simpanObjek()</code></td></tr>
+                            <tr><td>Draf awal</td><td>Data di dua array + array indeks</td><td>Rumit, mirip array paralel</td><td>Satu array <code>PesertaKuliah*</code></td></tr>
+                            <tr><td>Draf awal</td><td>Atribut <code>protected</code>, <code>setData()</code> tanpa validasi</td><td>Atribut bisa berisi nilai salah</td><td>Atribut <code>private</code>, constructor, <code>ubahNilai()</code> tervalidasi</td></tr>
+                            <tr><td>Modul B</td><td>Bobot dan kategori berbeda dari Modul A</td><td>Hasil tidak konsisten</td><td>Satu aturan (Modul A)</td></tr>
+                            <tr><td>Modul B</td><td>Dispensasi selalu lolos kehadiran</td><td>Tidak sesuai soal UAS</td><td>Atribut <code>batasKehadiran</code> khusus</td></tr>
+                            <tr><td>Draf awal</td><td>Tidak ada menu Informasi dan Cari terpisah</td><td>Menu minimum tidak terpenuhi</td><td>Menu 1&ndash;8 sesuai soal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="alert alert-warning small mb-0"><strong>Koreksi laporan UTS:</strong> skenario Modul A no. 4 tertulis 41.50, seharusnya 40.75; no. 6 tertulis 65.50, seharusnya 69.50 (kategori dan status tetap).</div>
+            </div>
+        </section>
+
+        <!-- 2. Analisis Kebutuhan -->
+        <section id="s2" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">2</span>Analisis Kebutuhan</h5></div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-md-4"><h6 class="fw-bold">Fitur lama (dipertahankan)</h6>
+                        <ul class="small"><li>Bobot 20/15/30/35</li><li>Kategori A, B+, B, C+, C, D, E</li><li>Tiga syarat kelulusan + catatan alasan</li><li>Validasi nilai 0&ndash;100</li></ul></div>
+                    <div class="col-md-4"><h6 class="fw-bold">Fitur baru</h6>
+                        <ul class="small"><li>Menu berulang sampai Keluar</li><li>Array of objects, kapasitas 50</li><li>Pencarian NIM, ubah data, hitung ulang</li><li>Rekapitulasi lengkap</li><li>Child class Reguler dan Dispensasi</li><li>Penolakan NIM duplikat dan array penuh</li></ul></div>
+                    <div class="col-md-4"><h6 class="fw-bold">Batasan</h6>
+                        <ul class="small"><li>Console, tanpa database/GUI/library eksternal</li><li>Data hilang saat program ditutup</li><li>Minimal 10 object didemonstrasikan (menu 9)</li></ul></div>
+                </div>
+                <h6 class="fw-bold mt-3">Struktur Menu</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="table-light"><tr><th>No</th><th>Menu</th><th>No</th><th>Menu</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Tambah Data Mahasiswa</td><td>6</td><td>Tampilkan Rekapitulasi</td></tr>
+                            <tr><td>2</td><td>Tampilkan Seluruh Data</td><td>7</td><td>Informasi Aplikasi</td></tr>
+                            <tr><td>3</td><td>Cari Data (NIM)</td><td>8</td><td>Keluar</td></tr>
+                            <tr><td>4</td><td>Ubah Data</td><td>9</td><td>Muat 10 Data Contoh (demo)</td></tr>
+                            <tr><td>5</td><td>Proses / Hitung Ulang Nilai</td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Class Diagram -->
+        <section id="s3" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">3</span>Class Diagram</h5></div>
+            <div class="card-body p-4">
+                <div class="overflow-auto bg-white border rounded p-3">
+                    <pre class="mermaid">
+classDiagram
+    class PesertaKuliah {
+        &lt;&lt;abstract&gt;&gt;
+        -string nim
+        -string nama
+        -double tugas
+        -double kuis
+        -double uts
+        -double uas
+        -double kehadiran
+        -double nilaiAkhir
+        -string nilaiHuruf
+        -bool lulus
+        +PesertaKuliah(nim, nama, tugas, kuis, uts, uas, kehadiran)
+        +ubahNilai(pilihan, nilai) bool
+        +hitungNilaiAkhir() void
+        +hitungKelulusan() void
+        +getCatatanKelulusan() string
+        +tampilkanBaris() void
+        +tampilkanDetail() void
+        +getBatasKehadiran() double*
+        +getJenis() string*
+        +getKeterangan() string*
+        +punyaBatasKhusus() bool
+        +ubahBatasKehadiran(batas) bool
+    }
+    class MahasiswaReguler {
+        +getBatasKehadiran() double
+        +getJenis() string
+        +getKeterangan() string
+    }
+    class MahasiswaDispensasi {
+        -double batasKehadiran
+        +getBatasKehadiran() double
+        +getJenis() string
+        +getKeterangan() string
+        +punyaBatasKhusus() bool
+        +ubahBatasKehadiran(batas) bool
+    }
+    class NilaiManager {
+        -daftarData PesertaKuliah[50]
+        -int jumlahData
+        -cariIndex(nim) int
+        -simpanObjek(m) int
+        +tambahData() void
+        +tampilkanSemua() void
+        +cariData() void
+        +ubahData() void
+        +prosesHitung() void
+        +tampilkanRekapitulasi() void
+        +tampilkanInformasi() void
+        +muatDataContoh() void
+    }
+    PesertaKuliah &lt;|-- MahasiswaReguler : mewarisi
+    PesertaKuliah &lt;|-- MahasiswaDispensasi : mewarisi
+    NilaiManager o-- PesertaKuliah : menyimpan 0..50
+                    </pre>
+                </div>
+                <ul class="small mt-3 mb-0">
+                    <li><strong>PesertaKuliah</strong> = parent abstrak (<code>-</code> private, <code>+</code> public, <code>*</code> method virtual murni).</li>
+                    <li><strong>MahasiswaReguler</strong> dan <strong>MahasiswaDispensasi</strong> mewarisi parent dan mengisi method virtual sesuai aturan kehadiran masing-masing.</li>
+                    <li><strong>NilaiManager</strong> menyimpan 0&ndash;50 object <code>PesertaKuliah</code> (relasi agregasi).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. Implementasi Array -->
+        <section id="s4" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">4</span>Implementasi Array of Objects</h5></div>
+            <div class="card-body p-4">
+                <p>Array berisi <em>pointer ke parent</em> sehingga satu array dapat memuat object Reguler dan Dispensasi sekaligus (tanpa object slicing).</p>
+                <div class="row g-3">
+                    <div class="col-lg-6"><h6 class="fw-bold">Struktur dan penyimpanan</h6><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>class NilaiManager {
+private:
+    PesertaKuliah* daftarData[KAPASITAS];  // array of objects (50)
+    int jumlahData;                        // jumlah data terpakai
+
+    bool isKosong() const { return jumlahData == 0; }
+    bool isPenuh() const  { return jumlahData &gt;= KAPASITAS; }
+
+    // Hasil: 0=berhasil, 1=penuh, 2=NIM duplikat
+    int simpanObjek(PesertaKuliah* m) {
+        if (isPenuh()) { delete m; return 1; }
+        if (cariIndex(m-&gt;getNIM()) != -1) { delete m; return 2; }
+        m-&gt;hitungNilaiAkhir();        // nilai langsung dihitung
+        daftarData[jumlahData] = m;
+        jumlahData++;
+        return 0;
+    }
+    ...
+};</code></pre></div>
+                    <div class="col-lg-6"><h6 class="fw-bold">Telusur dan pencarian linear</h6><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>// Pencarian LINEAR berdasarkan NIM
+int cariIndex(const string&amp; nim) const {
+    for (int i = 0; i &lt; jumlahData; i++) {
+        if (daftarData[i]-&gt;getNIM() == nim) return i;
+    }
+    return -1;   // tidak ditemukan
+}
+
+// Menelusuri seluruh array (menu 2)
+for (int i = 0; i &lt; jumlahData; i++) {
+    daftarData[i]-&gt;tampilkanBaris();
+}</code></pre></div>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="table-light"><tr><th>Operasi</th><th>Cara kerja</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tambah</td><td><code>simpanObjek()</code> mengisi <code>daftarData[jumlahData]</code>, lalu <code>jumlahData++</code></td></tr>
+                            <tr><td>Telusur</td><td>Perulangan <code>for</code> 0 sampai <code>jumlahData-1</code> (menu 2, 5, 6)</td></tr>
+                            <tr><td>Cari</td><td><code>cariIndex()</code>: indeks bila ketemu, <code>-1</code> bila tidak ada</td></tr>
+                            <tr><td>Ubah</td><td>Ambil object lewat indeks, ubah lewat method, hitung ulang otomatis</td></tr>
+                            <tr><td>Kosong / penuh</td><td><code>isKosong()</code> dan <code>isPenuh()</code>; penambahan ditolak saat 50 data</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Implementasi OOP -->
+        <section id="s5" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">5</span>Implementasi OOP</h5></div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-lg-6"><h6 class="fw-bold">Parent: atribut private, constructor, polymorphism</h6><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>class PesertaKuliah {          // parent (abstrak)
+private:
+    string nim, nama;
+    double tugas, kuis, uts, uas, kehadiran;
+    double nilaiAkhir;
+    string nilaiHuruf;
+    bool   lulus;
+public:
+    PesertaKuliah(const string&amp; nim, const string&amp; nama,
+                  double tugas, double kuis, double uts,
+                  double uas, double kehadiran) { ... }
+    virtual ~PesertaKuliah() {}
+
+    virtual double getBatasKehadiran() const = 0;
+    virtual string getJenis() const = 0;
+
+    void hitungKelulusan() {
+        lulus = (nilaiAkhir &gt;= SYARAT_MIN_NA &amp;&amp;
+                 uas &gt;= SYARAT_MIN_UAS &amp;&amp;
+                 kehadiran &gt;= getBatasKehadiran());   // polymorphism
+    }
+    ...
+};</code></pre></div>
+                    <div class="col-lg-6"><h6 class="fw-bold">Child: atribut dan method khusus</h6><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>class MahasiswaReguler : public PesertaKuliah {
+public:
+    double getBatasKehadiran() const override { return 75; }
+    string getJenis() const override { return &quot;Reguler&quot;; }
+    ...
+};
+
+class MahasiswaDispensasi : public PesertaKuliah {
+private:
+    double batasKehadiran;      // atribut khusus child
+public:
+    double getBatasKehadiran() const override { return batasKehadiran; }
+    string getJenis() const override { return &quot;Dispensasi&quot;; }
+
+    bool ubahBatasKehadiran(double batasBaru) override {  // method khusus
+        if (!nilaiValid(batasBaru)) return false;
+        batasKehadiran = batasBaru;
+        hitungNilaiAkhir();
+        return true;
+    }
+    ...
+};</code></pre></div>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="table-light"><tr><th>Konsep</th><th>Penerapan</th></tr></thead>
+                        <tbody>
+                            <tr><td>Class dan object</td><td>4 class; object dibuat dengan <code>new MahasiswaReguler(...)</code> / <code>new MahasiswaDispensasi(...)</code></td></tr>
+                            <tr><td>Constructor</td><td>Parent mengisi data awal; child memanggil constructor parent. Perhitungan tidak dilakukan di constructor karena memakai method virtual child</td></tr>
+                            <tr><td>Encapsulation</td><td>Atribut <code>private</code>; perubahan lewat <code>ubahNilai()</code> dan <code>ubahBatasKehadiran()</code> yang memvalidasi 0&ndash;100</td></tr>
+                            <tr><td>Inheritance</td><td>1 parent, 2 child, keduanya benar-benar dipakai di array</td></tr>
+                            <tr><td>Polymorphism</td><td><code>getBatasKehadiran()</code> menghasilkan 75 (reguler) atau batas dosen (dispensasi)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Fitur Aplikasi -->
+        <section id="s6" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">6</span>Fitur Aplikasi</h5></div>
+            <div class="card-body p-4">
+                <div class="alert alert-info small">Cuplikan di bawah adalah output asli program. Ganti atau tambahkan tangkapan layar dari terminal kelompok pada setiap kartu.</div>
+                <div class="row g-4">
+                    <div class="col-lg-6"><div class="card h-100 border-secondary border-2"><div class="card-body"><h6 class="fw-bold text-secondary">Menu Utama</h6><p class="small text-muted">Menu berulang sampai pengguna memilih 8 (Keluar).</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>============================================
+     SISTEM PENGOLAHAN NILAI MATA KULIAH
+                 Versi 2.0 (UAS)
+============================================
+1. Tambah Data Mahasiswa
+2. Tampilkan Seluruh Data
+3. Cari Data (NIM)
+4. Ubah Data
+5. Proses / Hitung Ulang Nilai
+6. Tampilkan Rekapitulasi
+7. Informasi Aplikasi
+8. Keluar
+9. Muat 10 Data Contoh (demo)
+============================================</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 1</span>Tambah Data</h6><p class="small text-muted">Input divalidasi; NIM duplikat dan kapasitas penuh ditolak; nilai langsung dihitung.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 1
+
+========== TAMBAH MAHASISWA ==========
+Masukkan NIM          : 231001
+Masukkan Nama         : Andi Pratama
+
+Jenis Mahasiswa:
+1. Mahasiswa Reguler
+2. Mahasiswa Dispensasi
+Pilih jenis (1/2)    : 1
+Nilai Tugas (0-100)  : 85
+Nilai Kuis (0-100)   : 90
+Nilai UTS (0-100)    : 80
+Nilai UAS (0-100)    : 88
+Kehadiran % (0-100)  : 95
+
+[BERHASIL] Data mahasiswa berhasil ditambahkan!</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 2</span>Tampilkan Seluruh Data</h6><p class="small text-muted">Menelusuri array dan menampilkan semua object (reguler dan dispensasi).</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 2
+
+====================== DAFTAR MAHASISWA ======================
+NIM          Nama                Jenis       Nilai     Huruf   Status
+----------------------------------------------------------------------
+231001       Andi Pratama        Reguler     85.30     A       LULUS
+231002       Ayman Rizki         Reguler     89.25     A       TIDAK LULUS
+231003       Budi Santoso        Reguler     71.25     C+      TIDAK LULUS
+231004       Citra Lestari       Reguler     40.75     E       TIDAK LULUS
+231005       Dewi Anggraini      Reguler     60.00     C       LULUS
+231006       Eko Prasetyo        Reguler     69.50     C       LULUS
+231007       Fajar Nugroho       Dispensasi  80.00     B+      LULUS
+231008       Gita Maharani       Dispensasi  74.10     C+      TIDAK LULUS
+231009       Hana Wijaya         Reguler     77.10     B       LULUS
+   ... (selengkapnya tampil di program)</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 3</span>Cari Data</h6><p class="small text-muted">Pencarian linear berdasarkan NIM, menampilkan rincian kontribusi nilai.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 3
+
+========== CARI MAHASISWA ==========
+Masukkan NIM yang dicari : 231007
+
+Data ditemukan:
+--------------------------------------------------------
+NIM               : 231007
+Nama              : Fajar Nugroho
+Jenis             : Dispensasi
+--------------------------------------------------------
+Komponen  Nilai   Bobot   Kontribusi
+Tugas     80.00   20%     16.00
+Kuis      80.00   15%     12.00
+   ... (selengkapnya tampil di program)</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 4</span>Ubah Data</h6><p class="small text-muted">Ubah nilai/kehadiran (dispensasi juga batas kehadiran); status dihitung ulang otomatis.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 4
+
+========== UBAH DATA MAHASISWA ==========
+Masukkan NIM yang akan diubah : 231004
+
+Data saat ini:
+   ... (tabel detail mahasiswa) ...
+Pilih data yang diubah:
+1. Nilai Tugas
+2. Nilai Kuis
+3. Nilai UTS
+4. Nilai UAS
+5. Kehadiran
+0. Batal
+   ... (selengkapnya tampil di program)</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 5</span>Proses / Hitung Ulang</h6><p class="small text-muted">Menghitung ulang semua mahasiswa; kolom menunjukkan kontribusi berbobot.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 5
+
+========== PROSES / HITUNG ULANG NILAI ==========
+NIM        Nama            Tugas   Kuis    UTS     UAS     Akhir   Huruf Status
+--------------------------------------------------------------------------------------
+231001     Andi Pratama    17.00   13.50   24.00   30.80   85.30   A     LULUS
+231002     Ayman Rizki     18.00   14.25   25.50   31.50   89.25   A     TIDAK LULUS
+231003     Budi Santoso    18.00   13.50   24.00   15.75   71.25   C+    TIDAK LULUS
+231004     Citra Lestari   8.00    6.75    12.00   14.00   40.75   E     TIDAK LULUS
+231005     Dewi Anggraini  12.00   9.00    18.00   21.00   60.00   C     LULUS
+231006     Eko Prasetyo    16.00   12.00   24.00   17.50   69.50   C     LULUS
+231007     Fajar Nugroho   16.00   12.00   24.00   28.00   80.00   B+    LULUS
+231008     Gita Maharani   15.00   10.50   23.40   25.20   74.10   C+    TIDAK LULUS
+231009     Hana Wijaya     15.00   12.00   22.80   27.30   77.10   B     LULUS
+   ... (selengkapnya tampil di program)</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 6</span>Rekapitulasi</h6><p class="small text-muted">Jumlah, lulus/tidak lulus, rata-rata, tertinggi/terendah, distribusi kategori.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 6
+
+========== REKAPITULASI KELAS ==========
+Jumlah mahasiswa  : 10
+  - Reguler       : 7
+  - Dispensasi    : 3
+Jumlah lulus      : 5
+Jumlah tdk lulus  : 5
+Rata-rata nilai   : 70.16
+Nilai tertinggi   : 89.25 (Ayman Rizki)
+Nilai terendah    : 40.75 (Citra Lestari)
+
+Jumlah setiap kategori nilai:
+A  : 2 mahasiswa
+   ... (selengkapnya tampil di program)</code></pre></div></div></div>
+                    <div class="col-lg-6"><div class="card h-100 border-primary border-2"><div class="card-body"><h6 class="fw-bold text-primary"><span class="badge bg-primary me-2">Menu 7</span>Informasi Aplikasi</h6><p class="small text-muted">Versi, pembuat, kapasitas, bobot, kategori, dan syarat lulus.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Pilih menu (1-9): 7
+
+========== INFORMASI APLIKASI ==========
+Nama aplikasi : Sistem Pengolahan Nilai Mata Kuliah
+Versi         : v2.0-UAS (pengembangan dari v1.0-UTS)
+Mata kuliah   : Algoritma dan Pengantar Pemrograman (SSI1144)
+Program studi : Sistem Informasi, Universitas Ma Chung
+Pembuat       : Alexsandra Diva Sumendap (322610001)
+                Hita Galuh Tianruci (322610005)
+Kapasitas     : 50 data (terpakai: 0)
+
+Bobot nilai   : Tugas 20%, Kuis 15%, UTS 30%, UAS 35%
+Kategori      : A &gt;=85, B+ &gt;=80, B &gt;=75, C+ &gt;=70, C &gt;=60, D &gt;=50, E &lt;50
+Syarat lulus  : Nilai akhir &gt;=60, UAS &gt;=50, dan kehadiran &gt;= batas
+   ... (selengkapnya tampil di program)</code></pre></div></div></div>
+                    <div class="col-12"><div class="card border-danger border-2"><div class="card-body"><h6 class="fw-bold text-danger">Penanganan Kesalahan</h6><p class="small text-muted">NIM duplikat, pilihan menu tidak valid, input bukan angka, dan data tidak ditemukan tidak menghentikan program.</p><pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 340px; overflow-y: auto;"><code>Masukkan NIM          : 231001
+[GAGAL] NIM 231001 sudah terdaftar! Data ditolak.
+
+Pilih menu (1-9): 12
+
+[ERROR] Pilihan menu tidak tersedia! Pilih angka 1-9.
+
+Pilih menu (1-9): abc
+[ERROR] Pilihan harus berupa bilangan bulat!
+Pilih menu (1-9): 3
+
+========== CARI MAHASISWA ==========
+Masukkan NIM yang dicari : 999
+[INFO] Mahasiswa dengan NIM 999 tidak ditemukan!</code></pre></div></div></div>
+                </div>
+                <p class="small text-muted mt-3 mb-0"><strong>Menu 8</strong> menutup program. <strong>Menu 9</strong> memuat 10 data contoh (7 reguler dan 3 dispensasi) untuk demonstrasi.</p>
+            </div>
+        </section>
+
+        <!-- 7. Pengujian -->
+        <section id="s7" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">7</span>Pengujian</h5></div>
+            <div class="card-body p-4">
+                <p class="small text-muted">18 skenario (15 wajib dari soal + 3 tambahan). Diuji dengan g++ 13 (<code>-std=c++17 -Wall -Wextra</code>, 0 warning) dan sanitizer memori tanpa temuan.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light"><tr><th>No</th><th>Fitur</th><th>Masukan</th><th>Hasil Diharapkan</th><th>Hasil Aktual</th><th>Status</th></tr></thead>
+                        <tbody>
+                                <tr><td>1</td><td>Tambah data normal</td><td>Menu 1: 231001, Andi Pratama, Reguler, 85/90/80/88, hadir 95</td><td>Tersimpan; 85.30, A, LULUS</td><td>85.30, A, LULUS</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>2</td><td>Kode duplikat</td><td>Tambah NIM 231001 dua kali</td><td>Ditolak, data tidak bertambah</td><td>NIM 231001 sudah terdaftar! (jumlah data tetap 1)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>3</td><td>Array penuh</td><td>10 data contoh + 40 tambah manual (50), lalu tambah lagi</td><td>Ditolak saat penuh</td><td>Kapasitas penuh (50 data); menu 9: ditolak 10 data</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>4</td><td>Array kosong</td><td>Menu 2, 3, 4, 5, 6 tanpa data</td><td>Pesan data kosong, tidak crash</td><td>Belum ada data mahasiswa! (5 menu)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>5</td><td>Tampil data berisi</td><td>Menu 9 lalu menu 2</td><td>10 baris tampil</td><td>231001 sampai 231010 tampil, 10 dari 50</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>6</td><td>Cari data tersedia</td><td>Menu 3, NIM 231007</td><td>Detail tampil</td><td>Fajar Nugroho, Dispensasi, 80.00, LULUS</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>7</td><td>Cari data tidak tersedia</td><td>Menu 3, NIM 999999</td><td>Pesan tidak ditemukan</td><td>Mahasiswa dengan NIM 999999 tidak ditemukan!</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>8</td><td>Ubah data tersedia</td><td>Menu 4, NIM 231004, UAS menjadi 90</td><td>Dihitung ulang otomatis</td><td>58.25, D, TIDAK LULUS (sebelumnya 40.75, E)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>9</td><td>Ubah data tidak tersedia</td><td>Menu 4, NIM 888</td><td>Pesan tidak ditemukan</td><td>Mahasiswa dengan NIM 888 tidak ditemukan!</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>10</td><td>Input negatif / tidak valid</td><td>Nilai -5, 101, abc, 85,5 lalu 80</td><td>Ditolak dan diminta ulang</td><td>Pesan error 4 kali, lalu 80 diterima (NA 80.00)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>11</td><td>Pilihan menu tidak valid</td><td>0, 12, abc, 2.5 lalu 8</td><td>Ditolak, program lanjut</td><td>Pesan error, menu tampil lagi, keluar normal</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>12</td><td>Perhitungan child pertama (Reguler)</td><td>231001, 231005, 231006</td><td>85.30 A; 60.00 C; 69.50 C (LULUS semua)</td><td>Sesuai</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>13</td><td>Perhitungan child kedua (Dispensasi)</td><td>231007, 231008, 231010</td><td>80.00 B+ LULUS; 74.10 C+ TIDAK (hadir); 54.40 D TIDAK</td><td>Sesuai</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>14</td><td>Rekapitulasi beberapa object</td><td>Menu 9 lalu menu 6</td><td>10 mhs, 5 lulus, tertinggi 89.25, terendah 40.75</td><td>Sesuai (rata-rata tampil 70.16)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>15</td><td>Keluar dari aplikasi</td><td>Menu 8</td><td>Program berakhir normal</td><td>Terima kasih telah menggunakan program! (exit code 0)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>16</td><td>Ubah batas dispensasi</td><td>Menu 4, 231008, opsi 6, batas 50</td><td>Status dihitung ulang</td><td>74.10, C+, LULUS (sebelumnya TIDAK LULUS)</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>17</td><td>Opsi 6 untuk reguler</td><td>Menu 4, 231001, opsi 6</td><td>Ditolak</td><td>Pilihan tidak tersedia!</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                                <tr><td>18</td><td>Input terputus (EOF)</td><td>Input berhenti di tengah</td><td>Program berhenti rapi</td><td>[Input berakhir] Program dihentikan.</td><td><span class="badge bg-success">Berhasil</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="alert alert-secondary small mb-0"><strong>Catatan:</strong> rata-rata contoh tampil 70.16 padahal hitungan manual 70.165; ini pembulatan tipe <code>double</code>, bukan kesalahan rumus. <strong>Kesalahan yang ditemukan dan diperbaiki:</strong> nilai tidak otomatis dihitung saat tambah data pada draf awal (diperbaiki di <code>simpanObjek()</code>).</div>
+            </div>
+        </section>
+
+        <!-- 8. Kontribusi -->
+        <section id="s8" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">8</span>Kontribusi</h5></div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning small"><strong>Isi dari riwayat Git yang sebenarnya</strong> (<code>git log --oneline --author="nama"</code>). Jangan menulis jumlah commit atau merge yang belum terjadi.</div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light"><tr><th>Anggota</th><th>Tanggung jawab utama</th><th>Branch</th><th>Jumlah commit</th><th>Merge</th></tr></thead>
+                        <tbody>
+                            <tr><td>Alexsandra Diva Sumendap</td><td>Parent/child class, perhitungan, validasi, pengujian class</td><td>[isi nama branch]</td><td>[isi]</td><td>[isi]</td></tr>
+                            <tr><td>Hita Galuh Tianruci</td><td>NilaiManager, array, menu, pencarian, ubah, rekap, pengujian integrasi</td><td>[isi nama branch]</td><td>[isi]</td><td>[isi]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h6 class="fw-bold">Refleksi anggota</h6>
+                <p class="small text-muted mb-0">[Isi: kendala, solusi, dan pelajaran masing-masing anggota; jelaskan penyelesaian konflik merge jika terjadi.]</p>
+            </div>
+        </section>
+
+        <!-- 9. Penggunaan AI -->
+        <section id="s9" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">9</span>Penggunaan AI</h5></div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning small"><strong>Tulis apa adanya sesuai yang kelompok lakukan.</strong> Bagian [isi] harus diisi sendiri; kebijakan dosen mewajibkan penggunaan AI diungkapkan dan kode yang dipakai dapat dijelaskan.</div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle mb-0">
+                        <tbody>
+                            <tr><th style="width:220px;">Nama alat dan tujuan</th><td>Claude (Anthropic): menganalisis UTS terhadap soal UAS, merancang refactoring ke OOP, menyusun draf kode, pengujian, dan kerangka dokumentasi. [Tambahkan alat lain bila dipakai, mis. ChatGPT / GitHub Copilot.]</td></tr>
+                            <tr><th>Prompt yang digunakan</th><td>[Tempel prompt asli kelompok]</td></tr>
+                            <tr><th>Jawaban yang diadopsi</th><td>[Isi: bagian yang dipakai, mis. struktur class, <code>cariIndex()</code>, validasi input]</td></tr>
+                            <tr><th>Perubahan mahasiswa</th><td>[Isi: apa yang kalian ubah, periksa, atau tulis ulang sendiri]</td></tr>
+                            <tr><th>Hasil pengujian</th><td>Lihat bagian 7. Dua kesalahan hitung pada nilai harapan laporan UTS ditemukan lewat pengecekan manual.</td></tr>
+                            <tr><th>Refleksi</th><td>[Isi manfaat dan kelemahan AI menurut pengalaman kelompok]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Release -->
+        <section id="s10" class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><span class="section-no badge bg-light text-primary rounded-circle me-2">10</span>Release dan Cara Menjalankan</h5></div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <ul class="list-group">
+                            <!-- Sesuaikan URL repository dengan milik kelompok -->
+                            <li class="list-group-item"><a href="https://github.com/alexsandra88/utsalpro" target="_blank">Repository GitHub</a></li>
+                            <li class="list-group-item"><a href="https://github.com/alexsandra88/utsalpro/releases/tag/v1.0-UTS" target="_blank">Release v1.0-UTS</a></li>
+                            <li class="list-group-item"><a href="https://github.com/alexsandra88/utsalpro/releases/tag/v2.0-UAS" target="_blank">Release v2.0-UAS</a></li>
+                            <li class="list-group-item"><a href="sistem_nilai_uas.cpp" target="_blank">Source code UAS (sistem_nilai_uas.cpp)</a></li>
+                            <li class="list-group-item"><a href="laporan-uas.pdf" target="_blank">Laporan akhir (PDF)</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <h6 class="fw-bold">Petunjuk menjalankan</h6>
+                        <ol class="small mb-0">
+                            <li>Buka folder proyek di VS Code, buka <code>sistem_nilai_uas.cpp</code>.</li>
+                            <li>Tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> untuk kompilasi.</li>
+                            <li>Jalankan <code>.\sistem_nilai_uas.exe</code> di terminal.</li>
+                            <li>Pilih menu <strong>9</strong> untuk memuat 10 data demo.</li>
+                        </ol>
+                    </div>
+                </div>
+                <h6 class="fw-bold mt-4"><i class="fa-solid fa-code me-2"></i>Source Code UAS</h6>
+                <pre class="bg-dark text-light p-3 rounded small mb-0" style="max-height: 420px; overflow-y: auto;"><code id="uas-source-code" data-source="sistem_nilai_uas.cpp" aria-live="polite">Memuat sistem_nilai_uas.cpp...</code></pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-4 bg-dark text-white text-center mt-5">
+        <div class="container">
+            <p class="m-0 mb-1 fw-bold">Proyek UTS &amp; UAS Algoritma &amp; Pengantar Pemrograman (SSI1144)</p>
+            <p class="m-0 text-muted small">Program Studi Sistem Informasi &bull; Fakultas Teknologi dan Desain &bull; Universitas Ma Chung</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: "default" });</script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
