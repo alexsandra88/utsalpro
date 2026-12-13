@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Terintegrasi | SSI1144</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-graduation-cap text-primary"></i> SSI1144 Proyek UTS &amp; UAS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analisis-masalah.html"><i class="fa-solid fa-brain"></i> Analisis Masalah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="modul-a.html"><i class="fa-solid fa-microchip"></i> Modul A</a></li>
+                    <li class="nav-item"><a class="nav-link" href="modul-b.html"><i class="fa-solid fa-chart-pie"></i> Modul B</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="program-terintegrasi.html"><i class="fa-solid fa-network-wired"></i> Program Integrasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="refleksi.html"><i class="fa-solid fa-clipboard-check"></i> Refleksi &amp; AI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="uas.html"><i class="fa-solid fa-code"></i> UAS v2.0</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-5 text-white" style="background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);">
+        <div class="container text-center">
+            <span class="badge bg-success px-3 py-2 mb-3 text-uppercase font-monospace">Integrasi Modul A + Modul B</span>
+            <h1 class="display-6 fw-bold">Program Terintegrasi</h1>
+            <p class="lead text-light mb-0">Studi Kasus 03: Sistem Pengolahan Nilai Mata Kuliah</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <section class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><i class="fa-solid fa-bullseye me-2"></i>Tujuan Integrasi</h5></div>
+            <div class="card-body p-4">
+                <p class="mb-0">Program terintegrasi menggabungkan pengolahan individual Modul A dengan pengelolaan data dan rekapitulasi Modul B. Data hasil perhitungan harus dapat digunakan kembali oleh fitur pencarian, perubahan, penampilan seluruh data, dan rekapitulasi.</p>
+            </div>
+        </section>
+
+        <section class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><i class="fa-solid fa-arrows-spin me-2"></i>Alur Kerja</h5></div>
+            <div class="card-body p-4">
+                <ol class="mb-0">
+                    <li>Program dimulai dan menampilkan menu utama.</li>
+                    <li>Pengguna memilih operasi.</li>
+                    <li>Data ditambahkan, dicari, atau diubah sesuai pilihan.</li>
+                    <li>Nilai divalidasi sebelum dihitung.</li>
+                    <li>Nilai akhir, kategori, dan status dihitung memakai aturan konsisten.</li>
+                    <li>Data disimpan pada daftar mahasiswa.</li>
+                    <li>Menu rekap menghitung statistik seluruh data.</li>
+                    <li>Menu berulang hingga pengguna memilih keluar.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><i class="fa-solid fa-file-code me-2"></i>Pseudocode dan Flowchart</h5></div>
+            <div class="card-body p-4">
+                <pre class="bg-dark text-light p-3 rounded small mb-0"><code>MULAI
+INISIALISASI daftarMahasiswa
+ULANGI
+  TAMPILKAN menu utama; INPUT pilihan
+  JIKA tambah: input identitas/nilai, validasi, cek duplikat,
+    hitung nilai akhir, kategori, status; simpan data
+  JIKA cari: cari berdasarkan NIM dan tampilkan hasil
+  JIKA ubah: cari NIM, input nilai baru, validasi, hitung ulang
+  JIKA tampilkan: tampilkan seluruh data
+  JIKA rekap: hitung jumlah, lulus/tidak, rata-rata, min/max,
+    dan distribusi kategori
+  JIKA pilihan tidak valid: tampilkan pesan kesalahan
+SAMPAI pilihan = keluar
+TAMPILKAN pesan selesai
+SELESAI</code></pre>
+                <h6 class="fw-bold mt-4">Flowchart</h6>
+                <div class="text-center"><img src="flowchart_modul_b_pengolahan_nilai.png.jpeg" alt="Flowchart program terintegrasi" class="img-fluid border rounded" style="max-height: 700px;"></div>
+            </div>
+        </section>
+
+        <section class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><i class="fa-solid fa-vial me-2"></i>Uji Integrasi</h5></div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light"><tr><th>No</th><th>Skenario</th><th>Hasil yang diharapkan</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Tambah lalu tampilkan</td><td>Record baru muncul dengan nilai yang sama</td></tr>
+                            <tr><td>2</td><td>Tambah lalu cari NIM</td><td>Fitur pencarian menemukan record</td></tr>
+                            <tr><td>3</td><td>Ubah lalu tampilkan lagi</td><td>Nilai akhir, kategori, status mengikuti data terbaru</td></tr>
+                            <tr><td>4</td><td>Tambah beberapa data lalu rekap</td><td>Statistik sesuai seluruh record</td></tr>
+                            <tr><td>5</td><td>Masukkan input invalid</td><td>Data invalid tidak disimpan</td></tr>
+                            <tr><td>6</td><td>Pilih keluar</td><td>Program berakhir normal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="alert alert-info small mt-3 mb-0">Hasil aktual pengujian versi final ada di <a href="uas.html#s7">Dokumentasi UAS bagian Pengujian</a>.</div>
+            </div>
+        </section>
+
+        <section class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><i class="fa-solid fa-square-check me-2"></i>Pemeriksaan Konsistensi dan Penerapannya di UAS v2.0</h5></div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light"><tr><th>Pemeriksaan</th><th>Penerapan di UAS v2.0</th></tr></thead>
+                        <tbody>
+                            <tr><td>Bobot nilai sama di seluruh modul</td><td>Satu set konstanta: 20/15/30/35</td></tr>
+                            <tr><td>Kategori nilai dan aturan kelulusan konsisten</td><td>Satu method <code>hitungNilaiAkhir()</code> dan <code>hitungKelulusan()</code> untuk semua jenis mahasiswa</td></tr>
+                            <tr><td>Status diperbarui setelah nilai diubah</td><td><code>ubahNilai()</code> langsung memanggil <code>hitungNilaiAkhir()</code></td></tr>
+                            <tr><td>Data rekap berasal dari daftar yang sama dengan data yang ditampilkan</td><td>Array <code>daftarData</code> dipakai bersama oleh menu tampil, cari, ubah, dan rekap</td></tr>
+                            <tr><td>Rata-rata = jumlah nilai akhir / jumlah mahasiswa; rekap kosong aman</td><td>Rekap memeriksa <code>isKosong()</code> sebelum membagi</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold"><i class="fa-solid fa-laptop-code me-2"></i>Pengembangan ke UAS</h5></div>
+            <div class="card-body p-4">
+                <p>Program terintegrasi UTS dikembangkan menjadi aplikasi berbasis class dan array of objects.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="uas.html" class="btn btn-success">Dokumentasi UAS v2.0 &rarr;</a>
+                    <a href="sistem_nilai_uas.cpp" target="_blank" class="btn btn-outline-primary">Source UAS (.cpp)</a>
+                    <a href="modul_a.cpp" target="_blank" class="btn btn-outline-secondary">UTS Modul A</a>
+                    <a href="modul-b.cpp" target="_blank" class="btn btn-outline-secondary">UTS Modul B</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between">
+            <a href="modul-b.html" class="btn btn-outline-primary">&larr; Modul B</a>
+            <a href="refleksi.html" class="btn btn-outline-secondary">Refleksi &amp; AI &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="py-4 bg-dark text-white text-center mt-5">
+        <div class="container">
+            <p class="m-0 mb-1 fw-bold">Proyek UTS &amp; UAS Algoritma &amp; Pengantar Pemrograman (SSI1144)</p>
+            <p class="m-0 text-muted small">Program Studi Sistem Informasi &bull; Fakultas Teknologi dan Desain &bull; Universitas Ma Chung</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
